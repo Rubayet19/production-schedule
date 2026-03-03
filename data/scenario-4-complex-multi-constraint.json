@@ -1,0 +1,139 @@
+{
+  "workOrders": [
+    {
+      "docId": "wo-001",
+      "docType": "workOrder",
+      "data": {
+        "workOrderNumber": "WO-001",
+        "manufacturingOrderId": "mo-001",
+        "workCenterId": "wc-001",
+        "startDate": "2025-01-06T08:00:00.000Z",
+        "endDate": "2025-01-06T12:00:00.000Z",
+        "durationMinutes": 240,
+        "isMaintenance": false,
+        "dependsOnWorkOrderIds": []
+      }
+    },
+    {
+      "docId": "wo-002",
+      "docType": "workOrder",
+      "data": {
+        "workOrderNumber": "WO-002",
+        "manufacturingOrderId": "mo-001",
+        "workCenterId": "wc-001",
+        "startDate": "2025-01-06T12:00:00.000Z",
+        "endDate": "2025-01-06T15:00:00.000Z",
+        "durationMinutes": 180,
+        "isMaintenance": false,
+        "dependsOnWorkOrderIds": ["wo-001"]
+      }
+    },
+    {
+      "docId": "wo-003",
+      "docType": "workOrder",
+      "data": {
+        "workOrderNumber": "WO-003",
+        "manufacturingOrderId": "mo-001",
+        "workCenterId": "wc-002",
+        "startDate": "2025-01-06T06:00:00.000Z",
+        "endDate": "2025-01-06T11:00:00.000Z",
+        "durationMinutes": 300,
+        "isMaintenance": false,
+        "dependsOnWorkOrderIds": ["wo-001"]
+      }
+    },
+    {
+      "docId": "wo-004",
+      "docType": "workOrder",
+      "data": {
+        "workOrderNumber": "WO-004",
+        "manufacturingOrderId": "mo-001",
+        "workCenterId": "wc-002",
+        "startDate": "2025-01-06T11:00:00.000Z",
+        "endDate": "2025-01-06T13:00:00.000Z",
+        "durationMinutes": 120,
+        "isMaintenance": false,
+        "dependsOnWorkOrderIds": ["wo-002", "wo-003"]
+      }
+    },
+    {
+      "docId": "wo-005",
+      "docType": "workOrder",
+      "data": {
+        "workOrderNumber": "WO-005",
+        "manufacturingOrderId": "mo-001",
+        "workCenterId": "wc-002",
+        "startDate": "2025-01-08T06:00:00.000Z",
+        "endDate": "2025-01-08T10:45:00.000Z",
+        "durationMinutes": 240,
+        "setupTimeMinutes": 45,
+        "isMaintenance": false,
+        "dependsOnWorkOrderIds": []
+      }
+    },
+    {
+      "docId": "maint-001",
+      "docType": "workOrder",
+      "data": {
+        "workOrderNumber": "MAINT-001",
+        "manufacturingOrderId": "mo-001",
+        "workCenterId": "wc-002",
+        "startDate": "2025-01-07T10:00:00.000Z",
+        "endDate": "2025-01-07T14:00:00.000Z",
+        "durationMinutes": 240,
+        "isMaintenance": true,
+        "dependsOnWorkOrderIds": []
+      }
+    }
+  ],
+  "workCenters": [
+    {
+      "docId": "wc-001",
+      "docType": "workCenter",
+      "data": {
+        "name": "Extrusion Line 1",
+        "shifts": [
+          { "dayOfWeek": 1, "startHour": 8, "endHour": 17 },
+          { "dayOfWeek": 2, "startHour": 8, "endHour": 17 },
+          { "dayOfWeek": 3, "startHour": 8, "endHour": 17 },
+          { "dayOfWeek": 4, "startHour": 8, "endHour": 17 },
+          { "dayOfWeek": 5, "startHour": 8, "endHour": 17 }
+        ],
+        "maintenanceWindows": []
+      }
+    },
+    {
+      "docId": "wc-002",
+      "docType": "workCenter",
+      "data": {
+        "name": "Extrusion Line 2",
+        "shifts": [
+          { "dayOfWeek": 1, "startHour": 6, "endHour": 22 },
+          { "dayOfWeek": 2, "startHour": 6, "endHour": 22 },
+          { "dayOfWeek": 3, "startHour": 6, "endHour": 22 },
+          { "dayOfWeek": 4, "startHour": 6, "endHour": 22 },
+          { "dayOfWeek": 5, "startHour": 6, "endHour": 22 }
+        ],
+        "maintenanceWindows": [
+          {
+            "startDate": "2025-01-07T10:00:00.000Z",
+            "endDate": "2025-01-07T14:00:00.000Z",
+            "reason": "Scheduled maintenance - die replacement and calibration"
+          }
+        ]
+      }
+    }
+  ],
+  "manufacturingOrders": [
+    {
+      "docId": "mo-001",
+      "docType": "manufacturingOrder",
+      "data": {
+        "manufacturingOrderNumber": "MO-001",
+        "itemId": "pvc-pipe-100mm",
+        "quantity": 500,
+        "dueDate": "2025-01-31T17:00:00.000Z"
+      }
+    }
+  ]
+}
