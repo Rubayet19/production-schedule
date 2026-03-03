@@ -1,0 +1,21 @@
+{
+  "name": "production-schedule-reflow",
+  "version": "1.0.0",
+  "description": "Production schedule reflow system for manufacturing facility",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.4.2",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  },
+  "dependencies": {
+    "luxon": "^3.4.4"
+  }
+}
