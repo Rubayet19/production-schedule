@@ -71,9 +71,12 @@ export function detectCyclesAndComputeInDegrees(dag: DAG): {
     inDegrees.set(nodeId, parents ? parents.size : 0);
   }
 
+  // Work on a copy for Kahn's processing so we can return initial in-degrees
+  const workingDegrees = new Map(inDegrees);
+
   // Seed the queue with all nodes that have in-degree 0.
   const queue: string[] = [];
-  for (const [nodeId, degree] of inDegrees) {
+  for (const [nodeId, degree] of workingDegrees) {
     if (degree === 0) {
       queue.push(nodeId);
     }
@@ -90,8 +93,8 @@ export function detectCyclesAndComputeInDegrees(dag: DAG): {
     if (!children) continue;
 
     for (const childId of children) {
-      const newDegree = inDegrees.get(childId)! - 1;
-      inDegrees.set(childId, newDegree);
+      const newDegree = workingDegrees.get(childId)! - 1;
+      workingDegrees.set(childId, newDegree);
       if (newDegree === 0) {
         queue.push(childId);
       }
@@ -103,7 +106,7 @@ export function detectCyclesAndComputeInDegrees(dag: DAG): {
   // Collect nodes still with in-degree > 0 — these are in or downstream of a cycle.
   const cycleNodeIds: string[] = [];
   if (hasCycle) {
-    for (const [nodeId, degree] of inDegrees) {
+    for (const [nodeId, degree] of workingDegrees) {
       if (degree > 0) {
         cycleNodeIds.push(nodeId);
       }

@@ -152,10 +152,10 @@ describe('detectCyclesAndComputeInDegrees', () => {
     expect(result.hasCycle).toBe(false);
     expect(result.cycleNodeIds).toEqual([]);
 
-    // After Kahn's processing, all in-degrees should be 0
+    // Returns initial in-degrees (before Kahn's processing)
     expect(result.inDegrees.get('A')).toBe(0);
-    expect(result.inDegrees.get('B')).toBe(0);
-    expect(result.inDegrees.get('C')).toBe(0);
+    expect(result.inDegrees.get('B')).toBe(1);
+    expect(result.inDegrees.get('C')).toBe(1);
   });
 
   it('should detect a simple cycle A -> B -> C -> A', () => {
@@ -240,8 +240,8 @@ describe('detectCyclesAndComputeInDegrees', () => {
     const result = detectCyclesAndComputeInDegrees(dag);
 
     expect(result.hasCycle).toBe(false);
-    // After Kahn's, all in-degrees are 0 (no cycle)
-    expect(result.inDegrees.get('E')).toBe(0);
+    // Returns initial in-degrees: E has 4 parents
+    expect(result.inDegrees.get('E')).toBe(4);
   });
 
   it('should detect a cycle that only involves a subset of nodes', () => {
@@ -263,10 +263,10 @@ describe('detectCyclesAndComputeInDegrees', () => {
     expect(result.cycleNodeIds).toContain('E');
     expect(result.cycleNodeIds).toContain('F');
 
-    // A, B, C were processed successfully
+    // Initial in-degrees: A=0, B=1 (depends on A), C=1 (depends on B)
     expect(result.inDegrees.get('A')).toBe(0);
-    expect(result.inDegrees.get('B')).toBe(0);
-    expect(result.inDegrees.get('C')).toBe(0);
+    expect(result.inDegrees.get('B')).toBe(1);
+    expect(result.inDegrees.get('C')).toBe(1);
   });
 
   it('should handle an empty graph', () => {
